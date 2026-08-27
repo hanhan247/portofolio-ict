@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrysalis | Wide Profile Landing Page</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelGreen: '#D2F5E3',
+                        pastelBlue: '#D0E8FF',
+                        pastelPink: '#FFE5EC',
+                        pastelYellow: '#FFF3CD',
+                        croissantGold: '#E69A35',
+                        croissantDark: '#633B11',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Spatula Cursor */
+        * {
+            cursor: url('https://png.pngtree.com/png-clipart/20230105/original/pngtree-cartoon-spatula_8795776.png') 16 16, auto !important;
+        }
+
+        /* Pastel Stripes Banner Background */
+        .pastel-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                #D2F5E3,
+                #D2F5E3 30px,
+                #D0E8FF 30px,
+                #D0E8FF 60px
+            );
+        }
+
+        /* Croissant Coiled Roll Avatar Border */
+        .croissant-border {
+            position: relative;
+            padding: 10px;
+            background: conic-gradient(
+                from 0deg,
+                #f59e0b,
+                #b45309,
+                #78350f,
+                #fef08a,
+                #d97706,
+                #78350f,
+                #f59e0b
+            );
+            border-radius: 9999px;
+            box-shadow: 0 12px 30px -5px rgba(180, 83, 9, 0.45), inset 0 0 12px rgba(0,0,0,0.25);
+            animation: croissantSpin 20s linear infinite;
+        }
+
+        .croissant-border:hover {
+            animation-duration: 8s;
+        }
+
+        @keyframes croissantSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Rainbow Button Effect on Active / Press */
+        .rainbow-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rainbow-btn:active {
+            background: linear-gradient(
+                90deg, 
+                #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff
+            ) !important;
+            background-size: 200% 200% !important;
+            animation: rainbowActive 0.4s linear infinite !important;
+            transform: scale(0.96) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 20px rgba(255, 0, 128, 0.7) !important;
+        }
+
+        @keyframes rainbowActive {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Bakery/Croissant Decorative Emojis */
+        .floating-croissant {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(8deg); }
+        }
+
+        /* CSS Validation Styles for Contact Form */
+        .contact-input:required:focus:valid {
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+        }
+        .contact-input:required:focus:invalid:not(:placeholder-shown) {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e69a35;
+            border-radius: 10px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body id="bodyRoot" class="font-sans antialiased text-gray-800 bg-amber-50/40 min-h-screen transition-colors duration-300 relative selection:bg-amber-200">
+
+    <!-- Fullscreen Fixed Background Image with Pastel Overlay -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-25 dark:opacity-10 bg-cover bg-center bg-no-repeat" 
+         style="background-image: url('https://i.pinimg.com/736x/a7/46/e7/a746e73b00b26d295e32f62ba77fd74e.jpg');">
+    </div>
+
+    <!-- Floating Bakery/Croissant Decorative Emojis -->
+    <div class="fixed top-12 left-8 text-4xl sm:text-5xl opacity-40 pointer-events-none z-0 floating-croissant" style="animation-delay: 0s;">🥐</div>
+    <div class="fixed top-1/3 right-8 text-4xl sm:text-5xl opacity-40 pointer-events-none z-0 floating-croissant" style="animation-delay: 1.5s;">🍳</div>
+    <div class="fixed bottom-24 left-10 text-4xl sm:text-5xl opacity-40 pointer-events-none z-0 floating-croissant" style="animation-delay: 2.5s;">🎮</div>
+
+    <!-- Top Floating Toolbar (Admin & Night Theme Toggle) -->
+    <div class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-8 max-w-5xl mx-auto flex items-center justify-between pointer-events-none">
+        <button onclick="openAdminLoginModal()" class="pointer-events-auto bg-white/90 dark:bg-gray-800/90 dark:text-gray-100 backdrop-blur-md px-5 py-2.5 rounded-full shadow-xl border border-amber-200 dark:border-gray-700 text-sm font-extrabold text-amber-900 flex items-center gap-2 hover:scale-105 active:scale-95 transition rainbow-btn cursor-pointer">
+            <i class="fa-solid fa-user-shield text-amber-600 dark:text-amber-400 text-base"></i> Admin Panel
+        </button>
+
+        <div class="flex items-center gap-3 pointer-events-auto">
+            <button onclick="openThemeCustomizerModal()" class="bg-white/90 dark:bg-gray-800/90 dark:text-gray-100 backdrop-blur-md px-4 py-2.5 rounded-full shadow-xl border border-amber-200 dark:border-gray-700 text-sm font-extrabold text-amber-900 flex items-center gap-1.5 hover:scale-105 active:scale-95 transition rainbow-btn cursor-pointer" title="Ubah Tema Warna">
+                <span>🎨</span> <span class="hidden sm:inline">Ubah Tema</span>
+            </button>
+            <button onclick="toggleDarkMode()" class="bg-white/90 dark:bg-gray-800/90 dark:text-gray-100 backdrop-blur-md p-2.5 rounded-full shadow-xl border border-amber-200 dark:border-gray-700 text-sm font-extrabold text-amber-900 hover:scale-105 active:scale-95 transition rainbow-btn cursor-pointer" title="Toggle Mode Malam">
+                <span id="themeToggleIcon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Layout -->
+    <main class="relative z-10 max-w-5xl mx-auto min-h-screen pb-16 px-4 sm:px-6 lg:px-8 pt-20">
+        
+        <!-- Sticky Main Page Navigation Tabs Bar -->
+        <div class="sticky top-20 z-30 mb-8 relative group/tabbar">
+            <!-- Left Scroll Button -->
+            <button onclick="scrollTabs(-160)" class="absolute -left-3 top-1/2 -translate-y-1/2 z-40 bg-white/95 dark:bg-gray-800/95 dark:text-gray-200 border border-amber-200 dark:border-gray-700 w-8 h-8 rounded-full shadow-lg flex items-center justify-center text-amber-900 hover:scale-110 active:scale-95 transition cursor-pointer" title="Geser Kiri">
+                <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+
+            <!-- Scrollable & Draggable Tabs Container -->
+            <div id="tabsScrollContainer" class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl p-2 rounded-3xl shadow-xl border border-amber-200/80 dark:border-gray-800 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar select-none cursor-grab active:cursor-grabbing">
+                <button onclick="switchMainTab('all')" id="mainTabBtn-all" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 bg-amber-800 text-white shadow-md">
+                    <span>✨</span> Semua
+                </button>
+                <button onclick="switchMainTab('profile')" id="mainTabBtn-profile" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800">
+                    <span>👤</span> Profil
+                </button>
+                <button onclick="switchMainTab('hobbies')" id="mainTabBtn-hobbies" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800">
+                    <span>🍳</span> Hobi
+                </button>
+                <button onclick="switchMainTab('services')" id="mainTabBtn-services" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800">
+                    <span>🛠️</span> Layanan
+                </button>
+                <button onclick="switchMainTab('portfolio')" id="mainTabBtn-portfolio" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800">
+                    <span>📁</span> Portofolio
+                </button>
+                <button onclick="switchMainTab('contact')" id="mainTabBtn-contact" class="px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800">
+                    <span>💌</span> Kontak
+                </button>
+            </div>
+
+            <!-- Right Scroll Button -->
+            <button onclick="scrollTabs(160)" class="absolute -right-3 top-1/2 -translate-y-1/2 z-40 bg-white/95 dark:bg-gray-800/95 dark:text-gray-200 border border-amber-200 dark:border-gray-700 w-8 h-8 rounded-full shadow-lg flex items-center justify-center text-amber-900 hover:scale-110 active:scale-95 transition cursor-pointer" title="Geser Kanan">
+                <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+        </div>
+
+        <!-- Tab Section 1: Profile Main Card -->
+        <section id="mainSection-profile" class="tab-content transition-all duration-300">
+            <div class="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/60 dark:border-gray-800 overflow-hidden transition-all duration-300">
+                
+                <!-- Hero Stripes Banner -->
+                <div class="h-44 sm:h-56 pastel-stripes relative overflow-hidden flex items-center justify-center">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-white/90 dark:to-gray-900/90"></div>
+                    <div class="absolute top-4 right-6 bg-amber-800/85 text-white text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full backdrop-blur-md shadow-lg border border-amber-600/30">
+                        🥐 Bakery & Tech Vibes
+                    </div>
+                </div>
+
+                <!-- Avatar & Main Profile Header -->
+                <div class="px-6 sm:px-12 pb-8 text-center -mt-20 sm:-mt-24 relative">
+                    
+                    <!-- Croissant Coiled Roll Avatar Border -->
+                    <div class="inline-block mb-4">
+                        <div class="croissant-border">
+                            <img id="displayAvatar" 
+                                 src="https://i.quotev.com/hpjz3br7aaaa.jpg" 
+                                 alt="Chrysalis Avatar" 
+                                 class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-white dark:border-gray-900 shadow-xl"
+                                 onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80'">
+                        </div>
+                    </div>
+
+                    <!-- Name & Title -->
+                    <div class="flex items-center justify-center gap-2">
+                        <h1 id="displayName" class="text-3xl sm:text-5xl font-black text-gray-900 dark:text-white tracking-tight">Chrysalis</h1>
+                        <span class="text-amber-500 text-2xl sm:text-3xl" title="Verified Creator">✨</span>
+                    </div>
+                    <p id="displayTitle" class="text-sm sm:text-lg font-extrabold text-amber-800 dark:text-amber-400 mt-1 uppercase tracking-widest">Web Designer & UI/UX Enthusiast</p>
+
+                    <!-- Bio Quote -->
+                    <div class="mt-5 max-w-2xl mx-auto bg-amber-50/90 dark:bg-gray-800/90 border border-amber-200/80 dark:border-gray-700 rounded-2xl p-4 sm:p-5 shadow-inner">
+                        <p id="displayBio" class="text-sm sm:text-base italic font-bold text-gray-700 dark:text-gray-200 leading-relaxed">
+                            "halo nama saya han dan mari berkerja"
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mt-6">
+                        <button onclick="copyEmailToClipboard()" class="rainbow-btn bg-amber-800 hover:bg-amber-900 text-white font-extrabold py-3.5 px-6 rounded-2xl text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                            <span>Salin Email Utama</span>
+                        </button>
+                        <button onclick="switchMainTab('contact')" class="rainbow-btn bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-2xl text-sm sm:text-base shadow-lg flex items-center justify-center gap-2.5 text-center cursor-pointer">
+                            <i class="fa-solid fa-handshake text-lg"></i>
+                            <span>Mari Bekerja Sama</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats Badges -->
+                    <div class="grid grid-cols-2 gap-4 max-w-xl mx-auto mt-6 pt-5 border-t border-gray-100 dark:border-gray-800">
+                        <div class="text-center p-3 sm:p-4 rounded-2xl bg-gray-50/80 dark:bg-gray-800/60 shadow-sm">
+                            <span id="displayBadge" class="text-sm sm:text-base font-black text-emerald-600 dark:text-emerald-400 block">● Ready to Work</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Status Pekerjaan</span>
+                        </div>
+                        <div class="text-center p-3 sm:p-4 rounded-2xl bg-gray-50/80 dark:bg-gray-800/60 shadow-sm">
+                            <span id="displayProjectCount" class="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400 block">15+ Proyek</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Selesai Dikerjakan</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab Section 2: Hobbies -->
+        <section id="mainSection-hobbies" class="tab-content mt-10 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4 px-2">
+                <h2 class="text-base sm:text-lg font-black text-gray-800 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2.5">
+                    <span class="text-2xl">🍳</span> Minat & Hobi
+                </h2>
+                <span class="text-xs font-extrabold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/50 px-3 py-1 rounded-full">Interactive Cards</span>
+            </div>
+
+            <div id="hobbiesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Hobbies rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Tab Section 3: Pekerjaan & Layanan -->
+        <section id="mainSection-services" class="tab-content mt-10 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4 px-2">
+                <h2 class="text-base sm:text-lg font-black text-gray-800 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2.5">
+                    <span class="text-2xl">🛠️</span> Pekerjaan & Layanan
+                </h2>
+                <span class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/50 px-3 py-1 rounded-full">5.0 Star Rated</span>
+            </div>
+
+            <div id="servicesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Services rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Tab Section 4: Portfolio Showcase -->
+        <section id="mainSection-portfolio" class="tab-content mt-10 transition-all duration-300">
+            <div class="flex items-center justify-between mb-4 px-2">
+                <h2 class="text-base sm:text-lg font-black text-gray-800 dark:text-gray-100 uppercase tracking-wider flex items-center gap-2.5">
+                    <span class="text-2xl">📁</span> Portofolio Proyek
+                </h2>
+                <span class="text-xs font-extrabold text-indigo-800 dark:text-indigo-300 bg-indigo-100 dark:bg-indigo-900/50 px-3 py-1 rounded-full">Galeri Hasil Karya</span>
+            </div>
+
+            <div id="portfolioContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Portfolio items rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Tab Section 5: Contact Form -->
+        <section id="mainSection-contact" class="tab-content mt-10 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl rounded-3xl p-6 sm:p-10 shadow-2xl border border-white/60 dark:border-gray-800 transition-all duration-300">
+            <div class="text-center max-w-xl mx-auto mb-6">
+                <span class="text-4xl">💌</span>
+                <h3 class="text-xl sm:text-2xl font-black text-gray-800 dark:text-white mt-2">Kirim Pesan Kolaborasi</h3>
+                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">Isi formulir di bawah ini untuk memulai obrolan proyek baru</p>
+            </div>
+
+            <form onsubmit="handleContactSubmit(event)" class="max-w-2xl mx-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-extrabold text-gray-700 dark:text-gray-300 mb-1.5">Nama Lengkap *</label>
+                        <input type="text" required placeholder="Masukkan nama Anda..." class="contact-input w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-extrabold text-gray-700 dark:text-gray-300 mb-1.5">Alamat Email *</label>
+                        <input type="email" required placeholder="nama@email.com..." class="contact-input w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs sm:text-sm font-extrabold text-gray-700 dark:text-gray-300 mb-1.5">Detail Proyek / Pesan *</label>
+                    <textarea required rows="4" placeholder="Halo Chrysalis, saya mau buat proyek..." class="contact-input w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none transition"></textarea>
+                </div>
+                <button type="submit" class="rainbow-btn w-full bg-amber-800 hover:bg-amber-900 text-white font-extrabold py-3.5 rounded-2xl text-sm sm:text-base shadow-lg cursor-pointer flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-paper-plane text-lg"></i> Kirim Pesan Sekarang
+                </button>
+            </form>
+        </section>
+
+        <!-- Footer with Social Icons -->
+        <footer class="mt-12 text-center">
+            <p class="text-sm font-extrabold text-gray-700 dark:text-gray-300 mb-4">Hubungi & Ikuti Saya di Sosial Media</p>
+            
+            <div id="socialsContainer" class="flex items-center justify-center gap-4 flex-wrap max-w-xl mx-auto">
+                <!-- Social media icons rendered via JS -->
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-gray-200/60 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400">
+                <p>© 2026 <strong id="footerName" class="text-amber-800 dark:text-amber-400 font-extrabold">Chrysalis</strong>. All rights reserved.</p>
+                <p class="text-xs mt-1 text-gray-400">Designed with 🥐 Croissant & Pastel Vibes</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Theme Switcher Customizer Modal -->
+    <div id="themeCustomizerModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl relative transform scale-90 transition-all duration-300 border border-gray-100 dark:border-gray-800" id="themeModalCard">
+            <button onclick="closeThemeCustomizerModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <span class="text-4xl">🎨</span>
+                <h3 class="text-lg font-black text-gray-800 dark:text-white mt-2">Pilih Tema Night Mode</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Sesuaikan suasana warna mode malam sesuai selera Anda</p>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="applyNightTheme('mocha')" class="w-full p-4 rounded-2xl border flex items-center justify-between text-left hover:border-amber-500 transition cursor-pointer bg-amber-950/20 border-amber-800/40 text-amber-900 dark:text-amber-200">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🥐</span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold">Mocha Warm Croissant</p>
+                            <p class="text-xs opacity-70">Nuansa hangat cokelat & croissant</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+                <button onclick="applyNightTheme('slate')" class="w-full p-4 rounded-2xl border flex items-center justify-between text-left hover:border-blue-500 transition cursor-pointer bg-slate-900/20 border-slate-700/40 text-slate-900 dark:text-slate-200">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🌌</span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold">Midnight Slate</p>
+                            <p class="text-xs opacity-70">Biru abu-abu gelap elegan</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+                <button onclick="applyNightTheme('oled')" class="w-full p-4 rounded-2xl border flex items-center justify-between text-left hover:border-gray-500 transition cursor-pointer bg-black border-gray-800 text-gray-200">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🖤</span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold">Pitch Black OLED</p>
+                            <p class="text-xs opacity-70">Hitam pekat hemat baterai</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+                <button onclick="applyNightTheme('purple')" class="w-full p-4 rounded-2xl border flex items-center justify-between text-left hover:border-purple-500 transition cursor-pointer bg-purple-950/20 border-purple-800/40 text-purple-900 dark:text-purple-200">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🔮</span>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold">Aesthetic Purple</p>
+                            <p class="text-xs opacity-70">Ungu malam pastel estetik</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl relative transform scale-90 transition-all duration-300 border border-gray-100 dark:border-gray-800" id="loginModalCard">
+            <button onclick="closeAdminLoginModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-3 shadow-inner">
+                    🔐
+                </div>
+                <h3 class="text-xl font-black text-gray-800 dark:text-white">Login Admin Panel</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Default: user <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded font-bold">admin</code> | pass <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded font-bold">hanhanimut</code></p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Username Admin</label>
+                    <input type="text" id="adminUser" required placeholder="admin" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                    <input type="password" id="adminPass" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <button type="submit" class="rainbow-btn w-full bg-amber-800 hover:bg-amber-900 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm shadow-md cursor-pointer mt-2">
+                    Masuk ke Admin Dashboard 🚀
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal / Drawer -->
+    <div id="adminDashboardModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl p-5 sm:p-8 w-full max-w-6xl h-[90vh] shadow-2xl relative transform scale-90 transition-all duration-300 flex flex-col border border-amber-200/50 dark:border-gray-800" id="dashboardModalCard">
+            
+            <!-- Header -->
+            <div class="flex items-center justify-between border-b pb-4 border-gray-100 dark:border-gray-800 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 flex items-center justify-center text-2xl shadow-inner">
+                        🛠️
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-xl font-black text-gray-800 dark:text-white">Admin Workspace Panel</h3>
+                            <span class="bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border border-amber-200 dark:border-amber-700">Live Editor</span>
+                        </div>
+                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Mode Pengeditan Luas & Interaktif
+                        </p>
+                    </div>
+                </div>
+                <button onclick="closeAdminDashboardModal()" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 flex items-center justify-center hover:bg-amber-500 hover:text-white transition cursor-pointer shadow-sm" title="Tutup Dashboard">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Tab Navigation Bar inside Admin Panel (With Left/Right Arrows) -->
+            <div class="relative my-4 shrink-0">
+                <!-- Left Scroll Button -->
+                <button onclick="scrollAdminTabs(-160)" class="absolute -left-2 top-1/2 -translate-y-1/2 z-20 bg-white/95 dark:bg-gray-800/95 dark:text-gray-200 border border-amber-200 dark:border-gray-700 w-8 h-8 rounded-full shadow-lg flex items-center justify-center text-amber-900 dark:text-amber-400 hover:scale-110 active:scale-95 transition cursor-pointer" title="Geser Kiri">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <!-- Scrollable & Draggable Admin Tabs Container -->
+                <div id="adminTabsScrollContainer" class="bg-amber-50/60 dark:bg-gray-800/60 p-2 rounded-2xl border border-amber-200/60 dark:border-gray-700 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar select-none cursor-grab active:cursor-grabbing px-8 sm:px-4">
+                    <button onclick="switchAdminTab('profile')" id="tabBtn-profile" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 bg-amber-800 text-white shadow-md">
+                        <span>👤</span> Edit Profil
+                    </button>
+                    <button onclick="switchAdminTab('hobbies')" id="tabBtn-hobbies" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/70 dark:hover:bg-gray-700">
+                        <span>🍳</span> Kelola Hobi
+                    </button>
+                    <button onclick="switchAdminTab('services')" id="tabBtn-services" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/70 dark:hover:bg-gray-700">
+                        <span>🛠️</span> Kelola Layanan
+                    </button>
+                    <button onclick="switchAdminTab('portfolio')" id="tabBtn-portfolio" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/70 dark:hover:bg-gray-700">
+                        <span>📁</span> Kelola Portofolio
+                    </button>
+                    <button onclick="switchAdminTab('socials')" id="tabBtn-socials" class="px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/70 dark:hover:bg-gray-700">
+                        <span>🌐</span> Tautan Sosmed
+                    </button>
+                </div>
+
+                <!-- Right Scroll Button -->
+                <button onclick="scrollAdminTabs(160)" class="absolute -right-2 top-1/2 -translate-y-1/2 z-20 bg-white/95 dark:bg-gray-800/95 dark:text-gray-200 border border-amber-200 dark:border-gray-700 w-8 h-8 rounded-full shadow-lg flex items-center justify-center text-amber-900 dark:text-amber-400 hover:scale-110 active:scale-95 transition cursor-pointer" title="Geser Kanan">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Content Area for Admin Tabs -->
+            <div class="overflow-y-auto flex-1 pr-1 space-y-4">
+                
+                <!-- Tab Profil -->
+                <form id="adminTab-profile" onsubmit="handleSaveProfile(event)" class="space-y-4 bg-white dark:bg-gray-900/60 p-5 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Nama Tampilan</label>
+                            <input type="text" id="adminInputName" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Profesi / Judul</label>
+                            <input type="text" id="adminInputTitle" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Bio / Slogan Utama</label>
+                        <textarea id="adminInputBio" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Email Kontak Utama</label>
+                            <input type="email" id="adminInputEmail" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">URL Foto Profil Avatar</label>
+                            <input type="text" id="adminInputAvatar" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Status Pekerjaan</label>
+                            <input type="text" id="adminInputBadge" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Total Proyek</label>
+                            <input type="text" id="adminInputProjectCount" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <button type="submit" class="rainbow-btn w-full bg-amber-800 hover:bg-amber-900 text-white font-extrabold py-3.5 rounded-xl text-xs sm:text-sm shadow-md cursor-pointer mt-3">
+                        Simpan Perubahan Profil ✨
+                    </button>
+                </form>
+
+                <!-- Tab Hobi -->
+                <div id="adminTab-hobbies" class="space-y-4 hidden bg-white dark:bg-gray-900/60 p-5 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center justify-between border-b pb-3 border-gray-100 dark:border-gray-800">
+                        <div>
+                            <h4 class="font-extrabold text-gray-800 dark:text-gray-200 text-sm sm:text-base">Daftar Kartu Hobi</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Kelola hobi & aktivitas yang tampil di halaman depan</p>
+                        </div>
+                        <button onclick="addNewHobbyPrompt()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Tambah Hobi Baru
+                        </button>
+                    </div>
+                    <div id="adminHobbiesList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Admin Hobbies List -->
+                    </div>
+                </div>
+
+                <!-- Tab Services -->
+                <div id="adminTab-services" class="space-y-4 hidden bg-white dark:bg-gray-900/60 p-5 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center justify-between border-b pb-3 border-gray-100 dark:border-gray-800">
+                        <div>
+                            <h4 class="font-extrabold text-gray-800 dark:text-gray-200 text-sm sm:text-base">Daftar Pekerjaan & Layanan</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Kelola jasa dan keterampilan profesional Anda</p>
+                        </div>
+                        <button onclick="addNewServicePrompt()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Tambah Layanan Baru
+                        </button>
+                    </div>
+                    <div id="adminServicesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Admin Services List -->
+                    </div>
+                </div>
+
+                <!-- Tab Portfolio -->
+                <div id="adminTab-portfolio" class="space-y-4 hidden bg-white dark:bg-gray-900/60 p-5 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center justify-between border-b pb-3 border-gray-100 dark:border-gray-800">
+                        <div>
+                            <h4 class="font-extrabold text-gray-800 dark:text-gray-200 text-sm sm:text-base">Galeri Portofolio Proyek</h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Tambah, edit, atau hapus item portofolio karya Anda</p>
+                        </div>
+                        <button onclick="openPortfolioModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl font-bold text-xs transition cursor-pointer flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-plus"></i> Tambah Proyek Portofolio
+                        </button>
+                    </div>
+                    <div id="adminPortfolioList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <!-- Admin Portfolio List -->
+                    </div>
+                </div>
+
+                <!-- Tab Social Links -->
+                <div id="adminTab-socials" class="space-y-4 hidden bg-white dark:bg-gray-900/60 p-5 sm:p-6 rounded-2xl border border-gray-100 dark:border-gray-800">
+                    <div class="border-b pb-3 border-gray-100 dark:border-gray-800">
+                        <h4 class="font-extrabold text-gray-800 dark:text-gray-200 text-sm sm:text-base">Kelola Tautan Sosial Media</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Perbarui link tautan jejaring sosial Anda di bagian footer</p>
+                    </div>
+                    <div id="adminSocialsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <!-- Admin Social Links List -->
+                    </div>
+                    <button onclick="saveSocialChanges()" class="rainbow-btn w-full bg-amber-800 hover:bg-amber-900 text-white font-extrabold py-3.5 rounded-xl text-xs sm:text-sm shadow-md cursor-pointer mt-3">
+                        Simpan Tautan Sosial Media ✨
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Form Tambah / Edit Portofolio -->
+    <div id="portfolioItemModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-[60] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl relative transform scale-90 transition-all duration-300 border border-gray-100 dark:border-gray-800" id="portfolioItemModalCard">
+            <button onclick="closePortfolioModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500 flex items-center justify-center hover:bg-gray-200 transition cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-14 h-14 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-2 shadow-inner">
+                    📁
+                </div>
+                <h3 id="portfolioModalTitle" class="text-xl font-black text-gray-800 dark:text-white">Tambah Proyek Portofolio</h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Isi detail proyek portofolio Anda di bawah ini</p>
+            </div>
+
+            <form onsubmit="handleSavePortfolio(event)" class="space-y-3.5">
+                <input type="hidden" id="portEditIndex" value="-1">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Judul Proyek *</label>
+                    <input type="text" id="portInputTitle" required placeholder="Contoh: Website Restoran & Bakery" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Kategori *</label>
+                        <input type="text" id="portInputCategory" required placeholder="Contoh: Mobile Web" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Tag Status *</label>
+                        <input type="text" id="portInputTag" required placeholder="Contoh: Live Project" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">Deskripsi Proyek *</label>
+                    <textarea id="portInputDesc" required rows="3" placeholder="Penjelasan singkat proyek portofolio..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">URL Gambar Sampul</label>
+                    <input type="text" id="portInputImage" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 dark:text-white text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closePortfolioModal()" class="w-1/3 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-xs sm:text-sm font-bold text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="rainbow-btn flex-1 bg-amber-800 text-white font-extrabold py-3 rounded-xl text-xs sm:text-sm shadow-md cursor-pointer">
+                        Simpan Proyek ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900/95 text-white px-6 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-extrabold backdrop-blur-md border border-gray-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4">
+        <span id="toastIcon" class="text-base">✨</span>
+        <span id="toastMsg">Notifikasi</span>
+    </div>
+
+    <script>
+        // Central Application Data State
+        const appState = {
+            profile: {
+                name: "Chrysalis",
+                title: "Web Designer & UI/UX Enthusiast",
+                bio: "halo nama saya han dan mari berkerja",
+                email: "mahanaim@mutiarabangsa.sch.id",
+                avatar: "https://i.quotev.com/hpjz3br7aaaa.jpg",
+                badge: "● Ready to Work",
+                projectCount: "15+ Proyek"
+            },
+            hobbies: [
+                {
+                    id: "h1",
+                    icon: "🍳",
+                    title: "Masak",
+                    desc: "Eksperimen resep pastry, croissant keemasan, & camilan lezat.",
+                    bg: "from-amber-100/90 to-amber-50/60 dark:from-amber-950/40 dark:to-gray-900/80"
+                },
+                {
+                    id: "h2",
+                    icon: "🎮",
+                    title: "Gaming",
+                    desc: "Bermain game casual, RPG, & eksplorasi desain dunia virtual.",
+                    bg: "from-blue-100/90 to-blue-50/60 dark:from-blue-950/40 dark:to-gray-900/80"
+                }
+            ],
+            services: [
+                {
+                    id: "s1",
+                    icon: "📱",
+                    title: "Mobile Web Design",
+                    desc: "Tampilan responsif serasa aplikasi native di layar HP Anda.",
+                    badge: "Best Seller"
+                },
+                {
+                    id: "s2",
+                    icon: "🎨",
+                    title: "UI/UX Cute & Aesthetic",
+                    desc: "Desain warna pastel dengan nuansa bakery yang imut & modern.",
+                    badge: "Populer"
+                },
+                {
+                    id: "s3",
+                    icon: "🥐",
+                    title: "Landing Page Personal",
+                    desc: "Profil interaktif dengan integrasi backend admin serbaguna.",
+                    badge: "Rekomendasi"
+                }
+            ],
+            portfolio: [
+                {
+                    id: "p1",
+                    title: "Pastry & Bakery Mobile Catalog",
+                    category: "Mobile Web App",
+                    tag: "Live Project",
+                    desc: "Aplikasi katalog roti croissant interaktif dengan tema warna pastel lembut.",
+                    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80"
+                },
+                {
+                    id: "p2",
+                    title: "Gaming Lounge Dashboard",
+                    category: "UI/UX Redesign",
+                    tag: "Featured",
+                    desc: "Antarmuka dashboard komunitas gamer dengan mode malam OLED pekat.",
+                    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80"
+                }
+            ],
+            socials: [
+                { name: "Instagram", icon: "fa-brands fa-instagram", url: "https://instagram.com", tooltip: "@chrysalis.id" },
+                { name: "TikTok", icon: "fa-brands fa-tiktok", url: "https://tiktok.com", tooltip: "@chrysalis.cook" },
+                { name: "WhatsApp", icon: "fa-brands fa-whatsapp", url: "https://wa.me/628123456789", tooltip: "Chat Langsung" },
+                { name: "GitHub", icon: "fa-brands fa-github", url: "https://github.com", tooltip: "Source Code" },
+                { name: "LinkedIn", icon: "fa-brands fa-linkedin", url: "https://linkedin.com", tooltip: "Profil Profesional" },
+                { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", tooltip: "Vlog Cooking & Gaming" }
+            ]
+        };
+
+        function scrollTabs(amount) {
+            const container = document.getElementById("tabsScrollContainer");
+            if (container) {
+                container.scrollBy({ left: amount, behavior: "smooth" });
+            }
+        }
+
+        function scrollAdminTabs(amount) {
+            const container = document.getElementById("adminTabsScrollContainer");
+            if (container) {
+                container.scrollBy({ left: amount, behavior: "smooth" });
+            }
+        }
+
+        // Main Landing Page Tab Switching Logic
+        function switchMainTab(tabName) {
+            const tabs = ['all', 'profile', 'hobbies', 'services', 'portfolio', 'contact'];
+            
+            tabs.forEach(t => {
+                const btn = document.getElementById(`mainTabBtn-${t}`);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = "px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 bg-amber-800 text-white shadow-md shadow-amber-800/20 scale-105";
+                        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    } else {
+                        btn.className = "px-4 sm:px-6 py-2.5 rounded-2xl font-black text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/60 dark:hover:bg-gray-800";
+                    }
+                }
+            });
+
+            const sections = ['profile', 'hobbies', 'services', 'portfolio', 'contact'];
+            sections.forEach(sec => {
+                const el = document.getElementById(`mainSection-${sec}`);
+                if (el) {
+                    if (tabName === 'all' || tabName === sec) {
+                        el.classList.remove('hidden');
+                        setTimeout(() => {
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateY(0)';
+                        }, 50);
+                    } else {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(10px)';
+                        setTimeout(() => {
+                            el.classList.add('hidden');
+                        }, 200);
+                    }
+                }
+            });
+        }
+
+        function setupDragScroll() {
+            const containers = [
+                document.getElementById("tabsScrollContainer"),
+                document.getElementById("adminTabsScrollContainer")
+            ];
+
+            containers.forEach(slider => {
+                if (!slider) return;
+
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+
+                slider.addEventListener('mousedown', (e) => {
+                    isDown = true;
+                    startX = e.pageX - slider.offsetLeft;
+                    scrollLeft = slider.scrollLeft;
+                });
+
+                slider.addEventListener('mouseleave', () => {
+                    isDown = false;
+                });
+
+                slider.addEventListener('mouseup', () => {
+                    isDown = false;
+                });
+
+                slider.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - slider.offsetLeft;
+                    const walk = (x - startX) * 2;
+                    slider.scrollLeft = scrollLeft - walk;
+                });
+            });
+        }
+
+        // Render Profile Section
+        function renderProfile() {
+            document.getElementById("displayName").innerText = appState.profile.name;
+            document.getElementById("displayTitle").innerText = appState.profile.title;
+            document.getElementById("displayBio").innerText = `"${appState.profile.bio}"`;
+            document.getElementById("displayAvatar").src = appState.profile.avatar;
+            document.getElementById("displayBadge").innerText = appState.profile.badge;
+            document.getElementById("displayProjectCount").innerText = appState.profile.projectCount;
+            document.getElementById("footerName").innerText = appState.profile.name;
+
+            // Form admin inputs
+            document.getElementById("adminInputName").value = appState.profile.name;
+            document.getElementById("adminInputTitle").value = appState.profile.title;
+            document.getElementById("adminInputBio").value = appState.profile.bio;
+            document.getElementById("adminInputEmail").value = appState.profile.email;
+            document.getElementById("adminInputAvatar").value = appState.profile.avatar;
+            document.getElementById("adminInputBadge").value = appState.profile.badge;
+            document.getElementById("adminInputProjectCount").value = appState.profile.projectCount;
+        }
+
+        // Render Hobbies Cards
+        function renderHobbies() {
+            const container = document.getElementById("hobbiesContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            appState.hobbies.forEach(h => {
+                const card = document.createElement("div");
+                card.className = `p-6 sm:p-8 rounded-3xl bg-gradient-to-br ${h.bg} border border-white/80 dark:border-gray-800 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between group cursor-pointer`;
+                card.innerHTML = `
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-white/90 dark:bg-gray-800/90 shadow-sm flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition transform">
+                            ${h.icon}
+                        </div>
+                        <h3 class="font-black text-base sm:text-xl text-gray-800 dark:text-white mb-2">${h.title}</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${h.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Services
+        function renderServices() {
+            const container = document.getElementById("servicesContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            appState.services.forEach(s => {
+                const card = document.createElement("div");
+                card.className = "p-5 sm:p-6 rounded-3xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-100 dark:border-gray-800 shadow-md hover:shadow-xl transition flex items-center gap-4";
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100/80 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 flex items-center justify-center text-2xl shrink-0 shadow-inner">
+                        ${s.icon}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-extrabold text-xs sm:text-base text-gray-800 dark:text-white truncate">${s.title}</h3>
+                            <span class="text-[10px] font-black bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 px-2.5 py-1 rounded-full shrink-0">${s.badge}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1 leading-snug">${s.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Portfolio Items
+        function renderPortfolio() {
+            const container = document.getElementById("portfolioContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            appState.portfolio.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "rounded-3xl bg-white/80 dark:bg-gray-900/80 border border-gray-100 dark:border-gray-800 overflow-hidden shadow-md hover:shadow-2xl transition flex flex-col group";
+                card.innerHTML = `
+                    <div class="h-48 sm:h-60 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
+                        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=80'">
+                        <span class="absolute top-3 right-3 bg-black/70 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">${p.tag}</span>
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <span class="text-xs font-extrabold text-amber-700 dark:text-amber-400 uppercase tracking-wider block mb-1">${p.category}</span>
+                        <h3 class="font-black text-base sm:text-xl text-gray-800 dark:text-white">${p.title}</h3>
+                        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">${p.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Render Social Media Links with Tooltips
+        function renderSocials() {
+            const container = document.getElementById("socialsContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            appState.socials.forEach(s => {
+                const link = document.createElement("a");
+                link.href = s.url;
+                link.target = "_blank";
+                link.className = "rainbow-btn relative group bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg border border-gray-100 dark:border-gray-700 hover:bg-amber-500 hover:text-white transition transform hover:scale-110 cursor-pointer";
+                link.innerHTML = `
+                    <i class="${s.icon} text-xl"></i>
+                    <span class="absolute bottom-full mb-3 hidden group-hover:block bg-gray-900 text-white text-xs font-semibold px-2.5 py-1 rounded-lg whitespace-nowrap shadow-xl pointer-events-none z-30">
+                        ${s.tooltip || s.name}
+                    </span>
+                `;
+                container.appendChild(link);
+            });
+        }
+
+        // Toast Notification System
+        function showToast(message, icon = "✨") {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMsg").innerText = message;
+            document.getElementById("toastIcon").innerText = icon;
+            toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+                toast.classList.remove("opacity-100", "translate-y-0");
+            }, 3000);
+        }
+
+        // Clipboard Copy
+        function copyEmailToClipboard() {
+            const email = appState.profile.email;
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Email ${email} berhasil disalin!`, "📋");
+        }
+
+        // Contact Form Handler
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast("Pesan Anda berhasil terkirim ke Chrysalis! 🥐", "💌");
+            e.target.reset();
+        }
+
+        // Dark Mode & Night Themes Handler
+        let currentNightTheme = "mocha";
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById("themeToggleIcon");
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                icon.innerText = "🌙";
+                showToast("Mode Terang Aktif ☀️");
+            } else {
+                html.classList.add("dark");
+                icon.innerText = "☀️";
+                applyNightTheme(currentNightTheme);
+                showToast("Mode Malam Aktif 🌙");
+            }
+        }
+
+        function openThemeCustomizerModal() {
+            const modal = document.getElementById("themeCustomizerModal");
+            const card = document.getElementById("themeModalCard");
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            card.classList.remove("scale-90");
+            card.classList.add("scale-100");
+        }
+
+        function closeThemeCustomizerModal() {
+            const modal = document.getElementById("themeCustomizerModal");
+            const card = document.getElementById("themeModalCard");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            modal.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        function applyNightTheme(themeKey) {
+            currentNightTheme = themeKey;
+            const html = document.documentElement;
+            if (!html.classList.contains("dark")) {
+                html.classList.add("dark");
+                document.getElementById("themeToggleIcon").innerText = "☀️";
+            }
+            const body = document.getElementById("bodyRoot");
+            body.className = body.className.replace(/bg-\S+/g, "");
+
+            if (themeKey === 'mocha') {
+                body.classList.add("bg-amber-950");
+            } else if (themeKey === 'slate') {
+                body.classList.add("bg-slate-950");
+            } else if (themeKey === 'oled') {
+                body.classList.add("bg-black");
+            } else if (themeKey === 'purple') {
+                body.classList.add("bg-purple-950");
+            }
+            closeThemeCustomizerModal();
+            showToast(`Tema ${themeKey.toUpperCase()} Diterapkan!`, "🎨");
+        }
+
+        // Admin Login Modal Controls
+        function openAdminLoginModal() {
+            const modal = document.getElementById("adminLoginModal");
+            const card = document.getElementById("loginModalCard");
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            card.classList.remove("scale-90");
+            card.classList.add("scale-100");
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById("adminLoginModal");
+            const card = document.getElementById("loginModalCard");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            modal.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("adminUser").value.trim();
+            const pass = document.getElementById("adminPass").value.trim();
+
+            if (user === "admin" && pass === "hanhanimut") {
+                closeAdminLoginModal();
+                openAdminDashboardModal();
+                showToast("Login Admin Berhasil! Selamat Datang 🔐", "🔓");
+            } else {
+                showToast("Username atau Password Admin Salah!", "❌");
+            }
+        }
+
+        // Admin Dashboard Controls
+        function openAdminDashboardModal() {
+            refreshAdminLists();
+            const modal = document.getElementById("adminDashboardModal");
+            const card = document.getElementById("dashboardModalCard");
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            card.classList.remove("scale-90");
+            card.classList.add("scale-100");
+        }
+
+        function closeAdminDashboardModal() {
+            const modal = document.getElementById("adminDashboardModal");
+            const card = document.getElementById("dashboardModalCard");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            modal.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ['profile', 'hobbies', 'services', 'portfolio', 'socials'];
+            tabs.forEach(t => {
+                const content = document.getElementById(`adminTab-${t}`);
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (content && btn) {
+                    if (t === tabName) {
+                        content.classList.remove("hidden");
+                        btn.className = "px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 bg-amber-800 text-white shadow-md shadow-amber-800/20 scale-105";
+                        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    } else {
+                        content.classList.add("hidden");
+                        btn.className = "px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-300 flex items-center gap-2 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-amber-100/70 dark:hover:bg-gray-700";
+                    }
+                }
+            });
+        }
+
+        // Refresh Lists Inside Admin Panel
+        function refreshAdminLists() {
+            // Render Admin Hobbies List
+            const hobbiesList = document.getElementById("adminHobbiesList");
+            if (hobbiesList) {
+                hobbiesList.innerHTML = "";
+                appState.hobbies.forEach((h, idx) => {
+                    const item = document.createElement("div");
+                    item.className = "p-3 bg-gray-50 dark:bg-gray-800 rounded-xl flex items-center justify-between gap-3 border border-gray-100 dark:border-gray-700";
+                    item.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <span class="text-xl">${h.icon}</span>
+                            <span class="font-bold text-xs sm:text-sm truncate dark:text-gray-200">${h.title}</span>
+                        </div>
+                        <button onclick="deleteHobby(${idx})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs transition cursor-pointer" title="Hapus Hobi">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    `;
+                    hobbiesList.appendChild(item);
+                });
+            }
+
+            // Render Admin Services List
+            const servicesList = document.getElementById("adminServicesList");
+            if (servicesList) {
+                servicesList.innerHTML = "";
+                appState.services.forEach((s, idx) => {
+                    const item = document.createElement("div");
+                    item.className = "p-3 bg-gray-50 dark:bg-gray-800 rounded-xl flex items-center justify-between gap-3 border border-gray-100 dark:border-gray-700";
+                    item.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <span class="text-xl">${s.icon}</span>
+                            <span class="font-bold text-xs sm:text-sm truncate dark:text-gray-200">${s.title}</span>
+                        </div>
+                        <button onclick="deleteService(${idx})" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs transition cursor-pointer" title="Hapus Layanan">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    `;
+                    servicesList.appendChild(item);
+                });
+            }
+
+            // Render Admin Portfolio List
+            const portfolioList = document.getElementById("adminPortfolioList");
+            if (portfolioList) {
+                portfolioList.innerHTML = "";
+                appState.portfolio.forEach((p, idx) => {
+                    const item = document.createElement("div");
+                    item.className = "p-3 bg-gray-50 dark:bg-gray-800 border dark:border-gray-700 rounded-xl flex items-center justify-between gap-3";
+                    item.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img src="${p.image}" class="w-10 h-10 rounded-lg object-cover shrink-0" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500&auto=format&fit=crop&q=80'">
+                            <div class="truncate">
+                                <p class="font-bold text-gray-800 dark:text-gray-200 text-xs sm:text-sm truncate">${p.title}</p>
+                                <p class="text-[10px] sm:text-xs text-amber-700 dark:text-amber-400 font-semibold">${p.category} • ${p.tag}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openPortfolioModal(${idx})" class="text-amber-600 hover:bg-amber-50 dark:hover:bg-gray-700 p-2 rounded-lg text-xs transition cursor-pointer" title="Edit Proyek">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="deletePortfolio(${idx})" class="text-red-500 hover:bg-red-50 dark:hover:bg-gray-700 p-2 rounded-lg text-xs transition cursor-pointer" title="Hapus Proyek">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    portfolioList.appendChild(item);
+                });
+            }
+
+            // Render Admin Socials List Inputs
+            const socialsList = document.getElementById("adminSocialsList");
+            if (socialsList) {
+                socialsList.innerHTML = "";
+                appState.socials.forEach((soc, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "space-y-1 bg-gray-50 dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700";
+                    div.innerHTML = `
+                        <label class="block text-xs font-bold text-gray-600 dark:text-gray-300">${soc.name} URL</label>
+                        <input type="text" id="socialInput-${idx}" value="${soc.url}" class="w-full px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-xs bg-white dark:bg-gray-900 dark:text-white focus:outline-none">
+                    `;
+                    socialsList.appendChild(div);
+                });
+            }
+        }
+
+        // Save Handlers inside Admin Panel
+        function handleSaveProfile(e) {
+            e.preventDefault();
+            appState.profile.name = document.getElementById("adminInputName").value.trim() || appState.profile.name;
+            appState.profile.title = document.getElementById("adminInputTitle").value.trim() || appState.profile.title;
+            appState.profile.bio = document.getElementById("adminInputBio").value.trim() || appState.profile.bio;
+            appState.profile.email = document.getElementById("adminInputEmail").value.trim() || appState.profile.email;
+            appState.profile.avatar = document.getElementById("adminInputAvatar").value.trim() || appState.profile.avatar;
+            appState.profile.badge = document.getElementById("adminInputBadge").value.trim() || appState.profile.badge;
+            appState.profile.projectCount = document.getElementById("adminInputProjectCount").value.trim() || appState.profile.projectCount;
+
+            renderProfile();
+            showToast("Profil berhasil diperbarui! ✨");
+        }
+
+        function addNewHobbyPrompt() {
+            const title = prompt("Nama Hobi Baru:");
+            if (!title) return;
+            const icon = prompt("Emoji Ikon Hobi (contoh: 🍕 / 🎨 / 🎵):", "✨") || "✨";
+            const desc = prompt("Deskripsi Singkat Hobi:", "Aktivitas favorit sehari-hari.") || "Aktivitas favorit.";
+
+            appState.hobbies.push({
+                id: "h" + Date.now(),
+                icon,
+                title,
+                desc,
+                bg: "from-pink-100/90 to-amber-50/60 dark:from-pink-950/40 dark:to-gray-900/80"
+            });
+            renderHobbies();
+            refreshAdminLists();
+            showToast("Hobi baru berhasil ditambahkan! 🍳");
+        }
+
+        function deleteHobby(index) {
+            appState.hobbies.splice(index, 1);
+            renderHobbies();
+            refreshAdminLists();
+            showToast("🗑️ Hobi dihapus!");
+        }
+
+        function addNewServicePrompt() {
+            const title = prompt("Nama Layanan Baru:");
+            if (!title) return;
+            const icon = prompt("Emoji Ikon Layanan:", "💡") || "💡";
+            const desc = prompt("Deskripsi Layanan:", "Deskripsi singkat layanan yang Anda sediakan.") || "Detail layanan.";
+
+            appState.services.push({
+                id: "s" + Date.now(),
+                icon,
+                title,
+                desc,
+                badge: "Baru"
+            });
+            renderServices();
+            refreshAdminLists();
+            showToast("Layanan baru ditambahkan! 🛠️");
+        }
+
+        function deleteService(index) {
+            appState.services.splice(index, 1);
+            renderServices();
+            refreshAdminLists();
+            showToast("🗑️ Layanan dihapus!");
+        }
+
+        // Modal Form Handlers for Portfolio
+        function openPortfolioModal(index = null) {
+            const modal = document.getElementById("portfolioItemModal");
+            const card = document.getElementById("portfolioItemModalCard");
+            const titleEl = document.getElementById("portfolioModalTitle");
+            const editIndexInput = document.getElementById("portEditIndex");
+
+            if (index !== null && index >= 0 && index < appState.portfolio.length) {
+                // Edit Mode
+                const p = appState.portfolio[index];
+                titleEl.innerText = "Edit Proyek Portofolio";
+                editIndexInput.value = index;
+                document.getElementById("portInputTitle").value = p.title || "";
+                document.getElementById("portInputCategory").value = p.category || "";
+                document.getElementById("portInputTag").value = p.tag || "";
+                document.getElementById("portInputDesc").value = p.desc || "";
+                document.getElementById("portInputImage").value = p.image || "";
+            } else {
+                // Add Mode
+                titleEl.innerText = "Tambah Proyek Portofolio";
+                editIndexInput.value = "-1";
+                document.getElementById("portInputTitle").value = "";
+                document.getElementById("portInputCategory").value = "";
+                document.getElementById("portInputTag").value = "";
+                document.getElementById("portInputDesc").value = "";
+                document.getElementById("portInputImage").value = "";
+            }
+
+            modal.classList.remove("opacity-0", "pointer-events-none");
+            card.classList.remove("scale-90");
+            card.classList.add("scale-100");
+        }
+
+        function closePortfolioModal() {
+            const modal = document.getElementById("portfolioItemModal");
+            const card = document.getElementById("portfolioItemModalCard");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            modal.classList.add("opacity-0", "pointer-events-none");
+        }
+
+        function handleSavePortfolio(e) {
+            e.preventDefault();
+            const editIndex = parseInt(document.getElementById("portEditIndex").value, 10);
+            const title = document.getElementById("portInputTitle").value.trim();
+            const category = document.getElementById("portInputCategory").value.trim() || "Mobile Web";
+            const tag = document.getElementById("portInputTag").value.trim() || "Live Project";
+            const desc = document.getElementById("portInputDesc").value.trim();
+            const image = document.getElementById("portInputImage").value.trim() || "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=80";
+
+            if (!title || !desc) {
+                showToast("⚠️ Judul dan deskripsi wajib diisi!");
+                return;
+            }
+
+            if (editIndex >= 0 && editIndex < appState.portfolio.length) {
+                // Update Existing Portfolio
+                appState.portfolio[editIndex] = {
+                    ...appState.portfolio[editIndex],
+                    title,
+                    category,
+                    tag,
+                    desc,
+                    image
+                };
+                showToast("✏️ Proyek Portofolio diperbarui!");
+            } else {
+                // Add New Portfolio Item
+                appState.portfolio.push({
+                    id: "p" + Date.now(),
+                    title,
+                    category,
+                    tag,
+                    desc,
+                    image
+                });
+                showToast("✨ Proyek Portofolio baru ditambahkan!");
+            }
+
+            renderPortfolio();
+            refreshAdminLists();
+            closePortfolioModal();
+        }
+
+        function deletePortfolio(index) {
+            if (index >= 0 && index < appState.portfolio.length) {
+                appState.portfolio.splice(index, 1);
+                renderPortfolio();
+                refreshAdminLists();
+                showToast("🗑️ Proyek Portofolio dihapus!");
+            }
+        }
+
+        function saveSocialChanges() {
+            appState.socials.forEach((soc, idx) => {
+                const input = document.getElementById(`socialInput-${idx}`);
+                if (input) {
+                    soc.url = input.value.trim() || soc.url;
+                }
+            });
+            renderSocials();
+            showToast("Tautan Sosial Media Diperbarui! 🌐");
+        }
+
+        // Initialize Page on Window Load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProfile();
+            renderHobbies();
+            renderServices();
+            renderPortfolio();
+            renderSocials();
+            setupDragScroll();
+        });
+    </script>
+</body>
+</html>
