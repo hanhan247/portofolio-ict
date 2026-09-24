@@ -679,9 +679,46 @@
         <span id="toastMsg">Notifikasi</span>
     </div>
 
-    <script>
-        // Central Application Data State
-        const appState = {
+    <!-- Firebase SDK Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "firebase/app": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js"
+        }
+    }
+    </script>
+
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "firebase/app";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+        import { 
+            getFirestore, 
+            doc, 
+            getDoc, 
+            setDoc, 
+            onSnapshot 
+        } from "firebase/firestore";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+          apiKey: "AIzaSyCQZR6R3Zo-O0zYbl3bpQWviPa5stE-SqI",
+          authDomain: "portodfolio-i.firebaseapp.com",
+          projectId: "portodfolio-i",
+          storageBucket: "portodfolio-i.firebasestorage.app",
+          messagingSenderId: "181976553486",
+          appId: "1:181976553486:web:33d04b5bb63988499a445f"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const portfolioDocRef = doc(db, "portfolio", "content");
+
+        // Central Application Data State (Default Baseline)
+        const defaultAppState = {
             profile: {
                 name: "Chrysalis",
                 title: "Web Designer & UI/UX Enthusiast",
@@ -757,6 +794,80 @@
                 { name: "YouTube", icon: "fa-brands fa-youtube", url: "https://youtube.com", tooltip: "Vlog Cooking & Gaming" }
             ]
         };
+
+        // Active State in memory
+        let appState = JSON.parse(JSON.stringify(defaultAppState));
+
+        // Persistence: Save current state to Firestore & Local Storage fallback
+        async function savePortfolioData() {
+            // Local persistence fallback
+            try {
+                localStorage.setItem("portfolioAppState", JSON.stringify(appState));
+            } catch (err) {
+                console.warn("LocalStorage save warning:", err);
+            }
+
+            // Remote Firestore persistence
+            try {
+                if (db && portfolioDocRef) {
+                    await setDoc(portfolioDocRef, appState);
+                    console.log("Data berhasil disimpan ke Firestore");
+                }
+            } catch (err) {
+                console.error("Gagal menyimpan ke Firestore:", err);
+                showToast("Tersimpan secara lokal (Gagal terhubung ke Firestore)", "⚠️");
+            }
+        }
+
+        // Persistence: Load initial cached data from Local Storage
+        function loadInitialData() {
+            try {
+                const localData = localStorage.getItem("portfolioAppState");
+                if (localData) {
+                    const parsed = JSON.parse(localData);
+                    appState = {
+                        profile: { ...defaultAppState.profile, ...(parsed.profile || {}) },
+                        hobbies: Array.isArray(parsed.hobbies) ? parsed.hobbies : defaultAppState.hobbies,
+                        services: Array.isArray(parsed.services) ? parsed.services : defaultAppState.services,
+                        portfolio: Array.isArray(parsed.portfolio) ? parsed.portfolio : defaultAppState.portfolio,
+                        socials: Array.isArray(parsed.socials) ? parsed.socials : defaultAppState.socials
+                    };
+                }
+            } catch (e) {
+                console.warn("Gagal membaca LocalStorage:", e);
+            }
+        }
+
+        // Persistence: Realtime Firestore sync listener
+        function initFirestoreListener() {
+            if (!db || !portfolioDocRef) return;
+            try {
+                onSnapshot(portfolioDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const cloudData = docSnap.data();
+                        appState = {
+                            profile: { ...defaultAppState.profile, ...(cloudData.profile || {}) },
+                            hobbies: Array.isArray(cloudData.hobbies) ? cloudData.hobbies : defaultAppState.hobbies,
+                            services: Array.isArray(cloudData.services) ? cloudData.services : defaultAppState.services,
+                            portfolio: Array.isArray(cloudData.portfolio) ? cloudData.portfolio : defaultAppState.portfolio,
+                            socials: Array.isArray(cloudData.socials) ? cloudData.socials : defaultAppState.socials
+                        };
+                        try {
+                            localStorage.setItem("portfolioAppState", JSON.stringify(appState));
+                        } catch (e) {}
+                        renderAll();
+                    } else {
+                        // First-time initialization on Firestore
+                        console.log("Inisialisasi data awal ke Firestore...");
+                        savePortfolioData();
+                    }
+                }, (error) => {
+                    console.warn("Firestore listener warning:", error.message);
+                });
+            } catch (err) {
+                console.warn("Gagal inisialisasi Firestore listener:", err);
+            }
+        }
 
         function scrollTabs(amount) {
             const container = document.getElementById("tabsScrollContainer");
@@ -952,6 +1063,19 @@
                 `;
                 container.appendChild(link);
             });
+        }
+
+        // Render All UI Sections
+        function renderAll() {
+            renderProfile();
+            renderHobbies();
+            renderServices();
+            renderPortfolio();
+            renderSocials();
+            const adminModal = document.getElementById("adminDashboardModal");
+            if (adminModal && !adminModal.classList.contains("opacity-0")) {
+                refreshAdminLists();
+            }
         }
 
         // Toast Notification System
@@ -1198,7 +1322,7 @@
         }
 
         // Save Handlers inside Admin Panel
-        function handleSaveProfile(e) {
+        async function handleSaveProfile(e) {
             e.preventDefault();
             appState.profile.name = document.getElementById("adminInputName").value.trim() || appState.profile.name;
             appState.profile.title = document.getElementById("adminInputTitle").value.trim() || appState.profile.title;
@@ -1210,9 +1334,10 @@
 
             renderProfile();
             showToast("Profil berhasil diperbarui! ✨");
+            await savePortfolioData();
         }
 
-        function addNewHobbyPrompt() {
+        async function addNewHobbyPrompt() {
             const title = prompt("Nama Hobi Baru:");
             if (!title) return;
             const icon = prompt("Emoji Ikon Hobi (contoh: 🍕 / 🎨 / 🎵):", "✨") || "✨";
@@ -1228,16 +1353,18 @@
             renderHobbies();
             refreshAdminLists();
             showToast("Hobi baru berhasil ditambahkan! 🍳");
+            await savePortfolioData();
         }
 
-        function deleteHobby(index) {
+        async function deleteHobby(index) {
             appState.hobbies.splice(index, 1);
             renderHobbies();
             refreshAdminLists();
             showToast("🗑️ Hobi dihapus!");
+            await savePortfolioData();
         }
 
-        function addNewServicePrompt() {
+        async function addNewServicePrompt() {
             const title = prompt("Nama Layanan Baru:");
             if (!title) return;
             const icon = prompt("Emoji Ikon Layanan:", "💡") || "💡";
@@ -1253,13 +1380,15 @@
             renderServices();
             refreshAdminLists();
             showToast("Layanan baru ditambahkan! 🛠️");
+            await savePortfolioData();
         }
 
-        function deleteService(index) {
+        async function deleteService(index) {
             appState.services.splice(index, 1);
             renderServices();
             refreshAdminLists();
             showToast("🗑️ Layanan dihapus!");
+            await savePortfolioData();
         }
 
         // Modal Form Handlers for Portfolio
@@ -1303,7 +1432,7 @@
             modal.classList.add("opacity-0", "pointer-events-none");
         }
 
-        function handleSavePortfolio(e) {
+        async function handleSavePortfolio(e) {
             e.preventDefault();
             const editIndex = parseInt(document.getElementById("portEditIndex").value, 10);
             const title = document.getElementById("portInputTitle").value.trim();
@@ -1344,18 +1473,20 @@
             renderPortfolio();
             refreshAdminLists();
             closePortfolioModal();
+            await savePortfolioData();
         }
 
-        function deletePortfolio(index) {
+        async function deletePortfolio(index) {
             if (index >= 0 && index < appState.portfolio.length) {
                 appState.portfolio.splice(index, 1);
                 renderPortfolio();
                 refreshAdminLists();
                 showToast("🗑️ Proyek Portofolio dihapus!");
+                await savePortfolioData();
             }
         }
 
-        function saveSocialChanges() {
+        async function saveSocialChanges() {
             appState.socials.forEach((soc, idx) => {
                 const input = document.getElementById(`socialInput-${idx}`);
                 if (input) {
@@ -1364,16 +1495,55 @@
             });
             renderSocials();
             showToast("Tautan Sosial Media Diperbarui! 🌐");
+            await savePortfolioData();
         }
+
+        // Expose all functions to global window scope so HTML inline attributes (onclick, onsubmit) work seamlessly
+        Object.assign(window, {
+            scrollTabs,
+            scrollAdminTabs,
+            switchMainTab,
+            setupDragScroll,
+            renderProfile,
+            renderHobbies,
+            renderServices,
+            renderPortfolio,
+            renderSocials,
+            renderAll,
+            showToast,
+            copyEmailToClipboard,
+            handleContactSubmit,
+            toggleDarkMode,
+            openThemeCustomizerModal,
+            closeThemeCustomizerModal,
+            applyNightTheme,
+            openAdminLoginModal,
+            closeAdminLoginModal,
+            handleAdminLogin,
+            openAdminDashboardModal,
+            closeAdminDashboardModal,
+            switchAdminTab,
+            refreshAdminLists,
+            handleSaveProfile,
+            addNewHobbyPrompt,
+            deleteHobby,
+            addNewServicePrompt,
+            deleteService,
+            openPortfolioModal,
+            closePortfolioModal,
+            handleSavePortfolio,
+            deletePortfolio,
+            saveSocialChanges,
+            savePortfolioData,
+            appState
+        });
 
         // Initialize Page on Window Load
         window.addEventListener("DOMContentLoaded", () => {
-            renderProfile();
-            renderHobbies();
-            renderServices();
-            renderPortfolio();
-            renderSocials();
+            loadInitialData();
+            renderAll();
             setupDragScroll();
+            initFirestoreListener();
         });
     </script>
 </body>
